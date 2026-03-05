@@ -17,6 +17,14 @@ Welcome to the Storylines developer wiki. This covers architecture, features, de
 
 ---
 
+## In Progress
+
+| Page | Summary |
+|---|---|
+| [[Membership Beta]] | Invite-code signup, Supabase Auth, all content behind login — beta implementation plan |
+
+---
+
 ## Concepts & Planned Features
 
 | Page | Summary |
