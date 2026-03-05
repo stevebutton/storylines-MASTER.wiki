@@ -1,1 +1,34 @@
-Welcome to the storylines-MASTER wiki!
+# Storylines — Developer Wiki
+
+Welcome to the Storylines developer wiki. This covers architecture, features, design decisions, and planned work.
+
+---
+
+## Architecture & Features
+
+| Page | Summary |
+|---|---|
+| [[Database Schema]] | Supabase tables, columns, RLS policies |
+| [[Three Story Views]] | Map / Story / Timeline — how the three views work |
+| [[Live Map Editor]] | Floating live-edit panel for map settings |
+| [[Route Drawing Strategy]] | How slide-to-slide routes are computed and drawn |
+| [[Map Styles]] | Available Mapbox styles and the theme system |
+| [[Video Auto-Advance]] | Auto-advance behaviour for native, YouTube, and Vimeo |
+
+---
+
+## Concepts & Planned Features
+
+| Page | Summary |
+|---|---|
+| [[AI Slide Editor]] | AI refinement of slide title, description, and extended content |
+| [[Story Templates]] | Named map style + typography presets |
+| [[Story Planner]] | Desktop pre-production planning tool |
+| [[Map Controls Cheatsheet]] | In-app Mapbox keyboard/mouse shortcut overlay |
+| [[Map Overlay on Fullscreen]] | Route + marker overlay superimposed on fullscreen photos |
+
+---
+
+## Open Issues
+
+Live issues tracked on GitHub: [Issues →](https://github.com/stevebutton/storylines-MASTER/issues)
