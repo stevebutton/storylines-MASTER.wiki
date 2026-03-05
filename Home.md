@@ -21,6 +21,7 @@ Welcome to the Storylines developer wiki. This covers architecture, features, de
 
 | Page | Summary |
 |---|---|
+| [[Library Vision]] | Spatial knowledge platform — shared document library for stakeholder collaboration |
 | [[AI Slide Editor]] | AI refinement of slide title, description, and extended content |
 | [[Story Templates]] | Named map style + typography presets |
 | [[Story Planner]] | Desktop pre-production planning tool |
