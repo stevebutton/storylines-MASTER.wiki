@@ -29,6 +29,14 @@ Welcome to the Storylines developer wiki. This covers architecture, features, de
 
 ---
 
+## Process
+
+| Page | Summary |
+|---|---|
+| [[Working Protocol]] | How we work together — sessions, issues, commits, wiki |
+
+---
+
 ## Open Issues
 
 Live issues tracked on GitHub: [Issues →](https://github.com/stevebutton/storylines-MASTER/issues)
