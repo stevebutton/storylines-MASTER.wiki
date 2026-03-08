@@ -169,4 +169,71 @@ This journey should feel designed, not accidental. The transition points — map
 
 ---
 
-*Established March 2026.*
+## Media Expansion — Architecture Decision
+
+### The question
+Should photos and videos uploaded during story creation auto-populate the Library, or should the Library be a separately curated media store?
+
+### Decision: Curated (Option B)
+**The Library is an explicit, curated asset store — not a mirror of slide content.**
+
+Auto-populating from slides creates noise (every background image, every draft video appears), breaks the intentional nature of the library ("things worth keeping and sharing"), and muddies the metadata model (slide captions are not library descriptions).
+
+### Implementation approach
+- Add `media_type` column to the `documents` table: `pdf` | `image` | `video`
+- Upload images and videos directly to the Library, or use "Save to Library" from within the slide editor
+- Library assets can be independently titled, described, tagged, and shared
+- Attaching a library asset to a slide remains optional (slide PDF attachment model continues to work as-is)
+- Schema change: one migration, one new column — no table rename or data migration needed
+
+### What this means for the UI
+- Library grid gains a media-type filter: **All | Documents | Photos | Videos**
+- Thumbnail component adapts per type: `PdfThumbnail` for PDFs, `<img>` for images, video poster frame for videos
+- Upload dialog gains a file-type selector (or auto-detects from MIME type)
+
+---
+
+## Share Pack — Concept
+
+A "Share Pack" lets an author select specific library items and generate a shareable URL that requires no login.
+
+### User flow
+1. Author enters share mode → cards become selectable (checkbox on hover)
+2. Author selects the items they want to share
+3. Author clicks "Create Share Link" → a `share_packs` record is created with selected item IDs
+4. A public URL `/share/:packId` is generated — recipient sees a clean, read-only gallery with view/download
+
+### Schema
+```sql
+CREATE TABLE share_packs (
+    id          text PRIMARY KEY,
+    story_id    text REFERENCES stories(id),
+    title       text,
+    created_at  timestamptz DEFAULT now()
+);
+
+CREATE TABLE share_pack_items (
+    pack_id     text REFERENCES share_packs(id) ON DELETE CASCADE,
+    document_id text REFERENCES documents(id) ON DELETE CASCADE,
+    PRIMARY KEY (pack_id, document_id)
+);
+```
+
+### Access model
+Share pack URLs are public (no auth required) — read/download only. Supabase RLS policy: `SELECT` on `share_packs` and `share_pack_items` allowed for `anon` role; storage bucket URLs are already public.
+
+---
+
+## Build Roadmap
+
+| Phase | What | Status |
+|---|---|---|
+| **1** | Edit title/description/category on existing docs | ✅ Done |
+| **2** | `media_type` column; image + video upload in Library | Pending |
+| **3** | Filter/sort by media type | Pending (blocked by Phase 2) |
+| **4** | Share Pack — select items, generate shareable link | Pending |
+| **5** | Stakeholder contribution (link-based upload, self-ID) | Future |
+
+---
+
+*Established March 2026. Media architecture and Share Pack sections added March 2026.*
