@@ -32,6 +32,7 @@ Welcome to the Storylines developer wiki. This covers architecture, features, de
 | [[Navigation Architecture]] | Three-layer Map / Story / Library model — design principles and implementation roadmap |
 | [[Library Vision]] | Spatial knowledge platform — shared document library for stakeholder collaboration |
 | [[AI Slide Editor]] | AI refinement of slide title, description, and extended content |
+| [[Localisation]] | Per-story language settings (en/fr/es), translation overrides, Language Settings tab in editor |
 | [[Story Templates]] | Named map style + typography presets |
 | [[Story Planner]] | Desktop pre-production planning tool |
 | [[Map Controls Cheatsheet]] | In-app Mapbox keyboard/mouse shortcut overlay |
