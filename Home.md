@@ -37,6 +37,7 @@ Welcome to the Storylines developer wiki. This covers architecture, features, de
 | [[Story Planner]] | Desktop pre-production planning tool |
 | [[Map Controls Cheatsheet]] | In-app Mapbox keyboard/mouse shortcut overlay |
 | [[Map Overlay on Fullscreen]] | Route + marker overlay superimposed on fullscreen photos |
+| [[Image Annotations]] | Click-to-place tooltip pins on slide images, stored as JSONB coordinates |
 
 ---
 
